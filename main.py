@@ -2,14 +2,14 @@
 import sys
 from todo import TodoManager
 
-WELCOME = "Simple TODO"  
+WELCOME = "Simple TODO"
 
 def print_usage():
     print("Usage: python3 main.py [list|add|done|remove] [args...]")
     print("Commands:")
     print("  list                 - list all tasks")
     print("  add <description>    - add a new task")
-    print("  add --urgent <desc>  - add a new urgent task  # TODO: implementar")
+    print("  add --urgent <desc>  - add a new urgent task")
     print("  done <id>            - mark task id as done")
     print("  remove <id>          - remove task id")
 
@@ -25,21 +25,19 @@ def main():
     if cmd == "list":
         manager.list_tasks()
     elif cmd == "add":
-        # 2. Passar essa informação para o método add_task(...)
-        # 3. Alterar o JSON para guardar um campo "urgent": true/false
-        #
-        # Atualmente o suporte a "urgent" NÃO está implementado.
+        args = sys.argv[2:]
+        urgent = False
+
         if "--urgent" in args:
             urgent = True
             args.remove("--urgent")
 
-        args = sys.argv[2:]
         if not args:
             print("Error: missing description")
             return
+
         description = " ".join(args)
-        # Por enquanto, chama add_task sem o parâmetro urgent (default).
-        manager.add_task(description)
+        manager.add_task(description, urgent=urgent)
     elif cmd == "done":
         if len(sys.argv) < 3:
             print("Error: missing id")

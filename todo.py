@@ -11,7 +11,7 @@ class TodoManager:
     def _load(self):
         if self.path.exists():
             try:
-                self.tasks = json.loads(self.path.read_text())
+                self.tasks = json.loads(self.path.read_text(encoding="utf-8"))
             except json.JSONDecodeError:
                 print("Warning: tasks.json is corrupted, starting with empty list.")
                 self.tasks = []
@@ -19,7 +19,7 @@ class TodoManager:
             self.tasks = []
 
     def _save(self):
-        self.path.write_text(json.dumps(self.tasks, indent=2, ensure_ascii=False))
+        self.path.write_text(json.dumps(self.tasks, indent=2, ensure_ascii=False), encoding="utf-8")
 
     def list_tasks(self):
         if not self.tasks:
@@ -27,20 +27,15 @@ class TodoManager:
             return
         for i, t in enumerate(self.tasks, 1):
             status = "done" if t.get("done") else " "
-            # TODO: mostrar também se a tarefa é 'urgent' quando implementado
-            urgent = "(!)" if t.get("urgent") else ""
+            urgent = " (!)" if t.get("urgent") else ""
             created = t.get("created", "")
-            print(f"{i}. [{status}] {t['description']} {urgent} - created: {created}")
+            print(f"{i}. [{status}] {t['description']}{urgent} - created: {created}")
 
-    def add_task(self, description):
-        # TODO:
-        # 1. Adicionar um novo parâmetro 'urgent=False' a esta função
-        # 2. Guardar no dicionário da tarefa a chave 'urgent': urgent
-        # 3. Atualizar chamadas em main.py para passar esse parâmetro
+    def add_task(self, description, urgent=False):
         task = {
             "description": description,
             "done": False,
-            # 'urgent' não está presente - é aqui que os alunos devem adicionar
+            "urgent": urgent,
             "created": datetime.utcnow().isoformat() + "Z"
         }
         self.tasks.append(task)

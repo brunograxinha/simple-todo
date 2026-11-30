@@ -2,14 +2,14 @@
 import sys
 from todo import TodoManager
 
-WELCOME = "Simple TODO"  
+WELCOME = "Simple TODO alterado"
 
 def print_usage():
     print("Usage: python3 main.py [list|add|done|remove] [args...]")
     print("Commands:")
     print("  list                 - list all tasks")
     print("  add <description>    - add a new task")
-    print("  add --urgent <desc>  - add a new urgent task  # TODO: implementar")
+    print("  add --urgent <desc>  - add a new urgent task")
     print("  done <id>            - mark task id as done")
     print("  remove <id>          - remove task id")
 
@@ -34,9 +34,9 @@ def main():
         if not args:
             print("Error: missing description")
             return
+
         description = " ".join(args)
-        # Por enquanto, chama add_task sem o parâmetro urgent (default).
-        manager.add_task(description)
+        manager.add_task(description, urgent=urgent)
     elif cmd == "done":
         if len(sys.argv) < 3:
             print("Error: missing id")
